@@ -100,13 +100,16 @@ Confirmed locally on Windows 11 with Docker Desktop and `minikube`:
 
 - [x] `docs/screenshots/pods.png` — `kubectl get pods` and `kubectl get svc`
 - [x] `docs/screenshots/secret.png` — `kubectl get ingress` and `kubectl get secret wisecow-tls`
-- [ ] `docs/screenshots/curl-https.png` — `curl.exe -vk https://wisecow.local`
+- [x] `docs/screenshots/rollout.png` — `kubectl rollout status` and `rollout history`
+- [x] `docs/screenshots/curl-https.png` — `curl.exe -vk https://wisecow.local`
 - [x] `docs/screenshots/browser.png` — Wisecow page in browser over HTTPS
 - [x] `docs/screenshots/cert-subject.png` — `openssl s_client` certificate subject/issuer check
 - [ ] `docs/screenshots/github-actions.png` — green GitHub Actions run
 
 ![Pods and Service](docs/screenshots/pods.png)
 ![Ingress and TLS Secret](docs/screenshots/secret.png)
+![Deployment Rollout](docs/screenshots/rollout.png)
+![Curl over HTTPS](docs/screenshots/curl-https.png)
 ![Browser over HTTPS](docs/screenshots/browser.png)
 ![Certificate subject check](docs/screenshots/cert-subject.png)
 
