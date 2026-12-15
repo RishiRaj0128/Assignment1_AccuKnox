@@ -1,0 +1,57 @@
+name: Wisecow CI/CD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and push Docker image
+        run: |
+          IMAGE="${{ secrets.DOCKERHUB_USERNAME }}/wisecow"
+          docker build -t "$IMAGE:${{ github.sha }}" -t "$IMAGE:latest" .
+          docker push "$IMAGE:${{ github.sha }}"
+          docker push "$IMAGE:latest"
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Ephemeral kind cluster in CI so CD runs without exposing a local cluster.
+      # To deploy to your local kind/minikube instead, switch runs-on to self-hosted and remove this step.
+      - name: Install kind and create cluster
+        run: |
+          curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.24.0/kind-linux-amd64
+          chmod +x ./kind
+          sudo mv ./kind /usr/local/bin/kind
+          kind create cluster --name wisecow
+
+      - name: Create TLS secret
+        run: |
+          openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
+            -keyout tls.key -out tls.crt \
+            -subj "/CN=wisecow.local/O=wisecow" \
+            -addext "subjectAltName=DNS:wisecow.local"
+          kubectl create secret tls wisecow-tls --key tls.key --cert tls.crt
+
+      - name: Deploy to Kubernetes
+        run: |
+          kubectl apply -f k8s/
+          kubectl set image deployment/wisecow wisecow=${{ secrets.DOCKERHUB_USERNAME }}/wisecow:${{ github.sha }}
+          kubectl rollout status deployment/wisecow --timeout=120s
+          kubectl get pods,svc,ingress
