@@ -94,19 +94,26 @@ Confirmed locally on Windows 11 with Docker Desktop and `minikube`:
 - 2 `wisecow` pods `Running`
 - `wisecow-tls` secret created
 - `curl.exe -vk https://wisecow.local` returned `HTTP 200` with the cowsay output through the ingress
+- Certificate served by the ingress is the self-signed `CN=wisecow.local` cert from the `wisecow-tls` secret, checked with `openssl s_client`
 
 ## Screenshots
 
-- [ ] `docs/screenshots/pods.png` — `kubectl get pods,svc,ingress`
-- [ ] `docs/screenshots/secret.png` — `kubectl get secret wisecow-tls`
+- [x] `docs/screenshots/pods.png` — `kubectl get pods` and `kubectl get svc`
+- [x] `docs/screenshots/secret.png` — `kubectl get ingress` and `kubectl get secret wisecow-tls`
 - [ ] `docs/screenshots/curl-https.png` — `curl.exe -vk https://wisecow.local`
-- [ ] `docs/screenshots/browser.png` — Wisecow page in browser over HTTPS
-- [ ] `docs/screenshots/cert-subject.png` — `openssl s_client` certificate subject/issuer check
+- [x] `docs/screenshots/browser.png` — Wisecow page in browser over HTTPS
+- [x] `docs/screenshots/cert-subject.png` — `openssl s_client` certificate subject/issuer check
 - [ ] `docs/screenshots/github-actions.png` — green GitHub Actions run
+
+![Pods and Service](docs/screenshots/pods.png)
+![Ingress and TLS Secret](docs/screenshots/secret.png)
+![Browser over HTTPS](docs/screenshots/browser.png)
+![Certificate subject check](docs/screenshots/cert-subject.png)
 
 ## Pending
 
-- [ ] Initialize git, verify `tls.key` and `tls.crt` stay ignored, and push to a public GitHub repo
+- [x] Initialize git and verify `tls.key` and `tls.crt` stay ignored
+- [ ] Push to public GitHub repo (`https://github.com/RishiRaj0128/Assignment1_AccuKnox`)
 - [ ] Add `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` in GitHub Actions secrets
 - [ ] Confirm a green GitHub Actions CI/CD run on `main`
-- [ ] Capture and commit the screenshots listed above
+- [ ] Capture and commit the remaining screenshots listed above
