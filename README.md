@@ -70,6 +70,8 @@ echo | openssl s_client -connect wisecow.local:443 -servername wisecow.local 2>/
 - `build`: builds `Dockerfile` and pushes `rishiraj01/wisecow` tagged with `${{ github.sha }}` and `latest`.
 - `deploy`: verifies the manifests on a temporary `kind` cluster created inside the GitHub Actions runner (`kubectl apply -f k8s/`, `kubectl set image`, `kubectl rollout status`). The temporary cluster is thrown away after the job finishes. To target a local cluster with a self-hosted runner instead, change `runs-on: ubuntu-latest` to `runs-on: self-hosted` and remove the `Install kind and create cluster` step.
 
+The first workflow run failed on Docker Hub login because the secrets were empty; after adding both repository secrets, the re-run passed.
+
 | GitHub Secret | Value |
 | --- | --- |
 | `DOCKERHUB_USERNAME` | `rishiraj01` |
@@ -86,6 +88,7 @@ echo | openssl s_client -connect wisecow.local:443 -servername wisecow.local 2>/
 | Ingress webhook error on `kubectl apply` | Ingress controller still starting | Re-run `kubectl wait` on `ingress-nginx` controller pod |
 | Connection refused on port 443 | `minikube tunnel` not running or hosts entry missing | Run `minikube tunnel` as Admin and check `hosts` file |
 | `openssl` `-subj` path error in Git Bash | MSYS path conversion rewrites `/CN=...` | Prefix the command with `MSYS_NO_PATHCONV=1` |
+| `Username and password required` in Actions | `DOCKERHUB_USERNAME` or `DOCKERHUB_TOKEN` missing or in wrong scope | Add both as repository secrets and re-run |
 
 ## Verification
 
@@ -104,7 +107,7 @@ Confirmed locally on Windows 11 with Docker Desktop and `minikube`:
 - [x] `docs/screenshots/curl-https.png` — `curl.exe -vk https://wisecow.local`
 - [x] `docs/screenshots/browser.png` — Wisecow page in browser over HTTPS
 - [x] `docs/screenshots/cert-subject.png` — `openssl s_client` certificate subject/issuer check
-- [ ] `docs/screenshots/github-actions.png` — green GitHub Actions run
+- [x] `docs/screenshots/github-actions.png` — green GitHub Actions run
 
 ![Pods and Service](docs/screenshots/pods.png)
 ![Ingress and TLS Secret](docs/screenshots/secret.png)
@@ -112,11 +115,12 @@ Confirmed locally on Windows 11 with Docker Desktop and `minikube`:
 ![Curl over HTTPS](docs/screenshots/curl-https.png)
 ![Browser over HTTPS](docs/screenshots/browser.png)
 ![Certificate subject check](docs/screenshots/cert-subject.png)
+![GitHub Actions CI/CD](docs/screenshots/github-actions.png)
 
 ## Pending
 
 - [x] Initialize git and verify `tls.key` and `tls.crt` stay ignored
 - [x] Push to public GitHub repo (`https://github.com/RishiRaj0128/Assignment1_AccuKnox`)
-- [ ] Add `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` in GitHub Actions secrets
-- [ ] Confirm a green GitHub Actions CI/CD run on `main`
-- [ ] Capture and commit `docs/screenshots/github-actions.png`
+- [x] Add `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` in GitHub Actions secrets
+- [x] Confirm a green GitHub Actions CI/CD run on `main`
+- [x] Capture and commit `docs/screenshots/github-actions.png`
