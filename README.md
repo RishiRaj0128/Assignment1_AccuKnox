@@ -100,7 +100,7 @@ Confirmed locally on Windows 11 with Docker Desktop and `minikube`:
 
 - [x] `docs/screenshots/pods.png` — `kubectl get pods` and `kubectl get svc`
 - [x] `docs/screenshots/secret.png` — `kubectl get ingress` and `kubectl get secret wisecow-tls`
-- [x] `docs/screenshots/rollout.png` — `kubectl rollout status` and `rollout history`
+- [x] `docs/screenshots/rollout.png` — local `minikube` `kubectl rollout status` and `rollout history`
 - [x] `docs/screenshots/curl-https.png` — `curl.exe -vk https://wisecow.local`
 - [x] `docs/screenshots/browser.png` — Wisecow page in browser over HTTPS
 - [x] `docs/screenshots/cert-subject.png` — `openssl s_client` certificate subject/issuer check
@@ -116,7 +116,7 @@ Confirmed locally on Windows 11 with Docker Desktop and `minikube`:
 ## Pending
 
 - [x] Initialize git and verify `tls.key` and `tls.crt` stay ignored
-- [ ] Push to public GitHub repo (`https://github.com/RishiRaj0128/Assignment1_AccuKnox`)
+- [x] Push to public GitHub repo (`https://github.com/RishiRaj0128/Assignment1_AccuKnox`)
 - [ ] Add `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` in GitHub Actions secrets
 - [ ] Confirm a green GitHub Actions CI/CD run on `main`
-- [ ] Capture and commit the remaining screenshots listed above
+- [ ] Capture and commit `docs/screenshots/github-actions.png`
